@@ -161,10 +161,12 @@ export default class PleromaScrobbler extends BaseScrobbler<'Pleroma'> {
 	}
 
 	private makeTrackMetadata(song: BaseSong) {
+		// Pleroma expects the length in milliseconds; song duration is in seconds.
+		const duration = song.getDuration();
 		const trackMeta: PleromaTrackMetadata = {
 			artist: song.getArtist() ?? '',
 			title: song.getTrack() ?? '',
-			length: song.getDuration(),
+			length: duration ? Math.round(duration * 1000) : duration,
 			url: song.parsed.originUrl ?? '',
 		};
 
